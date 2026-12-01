@@ -1,0 +1,51 @@
+{
+  "id": "com.chatgpt.desktop",
+  "command": "chatgpt",
+  "separate-locales": false,
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "26.08",
+  "sdk": "org.freedesktop.Sdk",
+  "finish-args": [
+    "--device=dri",
+    "--filesystem=home",
+    "--share=ipc",
+    "--share=network",
+    "--socket=fallback-x11",
+    "--socket=pulseaudio",
+    "--socket=wayland"
+  ],
+  "modules": [
+    {
+      "name": "chatgpt",
+      "sources": [
+        {
+          "type": "file",
+          "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_amd64.deb",
+          "dest-filename": "chatgpt.deb",
+          "sha256": "e8ab38df96d6070fd5d4582a606490637728243bb529e9edae19b3f0a6e664d2"
+        },
+        {
+          "type": "file",
+          "path": "com.chatgpt.desktop.desktop"
+        },
+        {
+          "type": "file",
+          "path": "com.chatgpt.desktop.metainfo.xml"
+        }
+      ],
+      "buildsystem": "simple",
+      "build-commands": [
+        "ar p chatgpt.deb data.tar.xz | tar xJf - --strip-components=2 -C /app ./usr/lib/chatgpt ./usr/share/pixmaps/chatgpt.png",
+        "install -d /app/bin",
+        "printf '#!/bin/sh\nexec /app/lib/chatgpt/ChatGPT --no-sandbox \"$@\"\n' > /app/bin/chatgpt",
+        "chmod 755 /app/bin/chatgpt"
+      ],
+      "post-install": [
+        "install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml",
+        "install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop",
+        "install -d /app/share/icons/hicolor/512x512/apps",
+        "gdk-pixbuf-thumbnailer -s 512 /app/share/pixmaps/chatgpt.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png"
+      ]
+    }
+  ]
+}

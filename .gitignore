@@ -1,0 +1,5 @@
+*.flatpak
+/.flatpak-builder
+/build-dir
+/repo.com.chatgpt.desktop
+/tmp
