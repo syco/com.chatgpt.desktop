@@ -37,7 +37,7 @@
           "type": "file",
           "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_amd64.deb",
           "dest-filename": "chatgpt.deb",
-          "sha256": "e8ab38df96d6070fd5d4582a606490637728243bb529e9edae19b3f0a6e664d2"
+          "sha256": "d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6"
         },
         {
           "type": "file",
