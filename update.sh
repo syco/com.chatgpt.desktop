@@ -16,7 +16,7 @@ if [[ "${_old_sha}" != "${_sha}" ]]; then
 
   jq -r --arg ns "${_sha}" '(.modules[] | select(.name == "chatgpt") | .sources[] | select(.["dest-filename"] == "chatgpt.deb") | .sha256) = $ns' com.chatgpt.desktop.json | sponge com.chatgpt.desktop.json
 
-  sed -i "/<releases>/a \ \ \ \ <release version=\"${_version}\" \/>" com.chatgpt.desktop.metainfo.xml
+  sed -i "/<releases>/a \ \ \ \ <release version=\"${_version}\" date=\"$(date -u +%F)\" \/>" com.chatgpt.desktop.metainfo.xml
 
   git diff
 else
