@@ -16,6 +16,20 @@
   ],
   "modules": [
     {
+      "name": "uv",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm755 uv uvx -t /app/bin"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://releases.astral.sh/github/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
+        }
+      ]
+    },
+    {
       "name": "bubblewrap",
       "buildsystem": "meson",
       "config-opts": [
@@ -25,8 +39,8 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://github.com/containers/bubblewrap/releases/download/v0.12.0/bubblewrap-0.12.0.tar.xz",
-          "sha256": "9760d007363e3abba7c747489910f9f82d9fca53ba3bd3282e396fa3c97a3314"
+          "url": "https://github.com/containers/bubblewrap/releases/download/v0.13.1/bubblewrap-0.13.1.tar.xz",
+          "sha256": "0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d"
         }
       ]
     },
@@ -37,7 +51,7 @@
           "type": "file",
           "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_amd64.deb",
           "dest-filename": "chatgpt.deb",
-          "sha256": "d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6"
+          "sha256": "e8ab38df96d6070fd5d4582a606490637728243bb529e9edae19b3f0a6e664d2"
         },
         {
           "type": "file",
